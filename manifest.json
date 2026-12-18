@@ -3,8 +3,8 @@
   "short_name": "My Tracker Hub",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#e5fbff",
-  "theme_color": "#06b6d4",
+  "background_color": "#fffaff",
+  "theme_color": "#bda7ef",
   "icons": [
     {
       "src": "icon-192.png",
