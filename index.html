@@ -34,7 +34,6 @@ main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 1
 </head>
 <body>
 <main>
-<header class="top"><div class="eyebrow">MY LITTLE CORNER OF PROGRESS <span class="butterfly">🦋</span></div><div class="brand">My Tracker Hub ♡</div></header>
 <section id="home" aria-label="My Tracker Hub dashboard">
 <div class="illustrated-dashboard">
   <img src="dashboard.webp" alt="My Tracker Hub with Water, Journal, Food and Habit trackers" />
@@ -68,11 +67,11 @@ const defaults={goal:3000,bottle:500,reset:"06:00",day:"",amount:0,history:[]};
 let state={...defaults};
 try{state={...state,...JSON.parse(localStorage.getItem("personalTrackerHub")||"{}")}}catch(e){}
 function save(){localStorage.setItem("personalTrackerHub",JSON.stringify(state))}
-function dayKey(d=new Date()){return d.toISOString().slice(0,10)}
+function dayKey(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
 function effectiveDay(){const now=new Date(),[h,m]=state.reset.split(":").map(Number);const cut=new Date(now);cut.setHours(h,m,0,0);if(now<cut)cut.setDate(cut.getDate()-1);return dayKey(cut)}
 function checkDay(){const k=effectiveDay();if(state.day!==k){if(state.day)state.history=[...(state.history||[]),{day:state.day,amount:state.amount}].slice(-60);state.day=k;state.amount=0;save()}}
 function fmt(n){return Math.round(n).toLocaleString("en-IN")}
-function render(){checkDay();$("consumed").textContent=fmt(state.amount)+" ml";$("goalText").textContent="of "+fmt(state.goal)+" ml goal";const p=Math.min(100,Math.round(state.amount/state.goal*100));$("percent").textContent=p+"%";$("fill").style.width=p+"%";$("bottleCount").textContent=Math.floor(state.amount/state.bottle);$("remaining").textContent=fmt(Math.max(0,state.goal-state.amount))+" ml";$("addWater").textContent="＋ Add one "+fmt(state.bottle)+" ml bottle";$("goalInput").value=state.goal;$("bottleInput").value=state.bottle;$("resetInput").value=state.reset;$("waterSummary").textContent=fmt(state.amount)+" / "+fmt(state.goal)+" ml today";if(state.amount>=state.goal)$("percent").textContent="🎉 Goal reached!"}
+function render(){checkDay();$("consumed").textContent=fmt(state.amount)+" ml";$("goalText").textContent="of "+fmt(state.goal)+" ml goal";const p=Math.min(100,Math.round(state.amount/state.goal*100));$("percent").textContent=p+"%";$("fill").style.width=p+"%";$("bottleCount").textContent=Math.floor(state.amount/state.bottle);$("remaining").textContent=fmt(Math.max(0,state.goal-state.amount))+" ml";$("addWater").textContent="＋ Add one "+fmt(state.bottle)+" ml bottle";$("goalInput").value=state.goal;$("bottleInput").value=state.bottle;$("resetInput").value=state.reset;if($("waterSummary"))$("waterSummary").textContent=fmt(state.amount)+" / "+fmt(state.goal)+" ml today";if(state.amount>=state.goal)$("percent").textContent="🎉 Goal reached!"}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
 function show(id){$("home").classList.toggle("hidden",id!=="home");$("water").classList.toggle("hidden",id!=="water")}
 $("openWater").onclick=()=>{render();show("water")};$("backHome").onclick=()=>{render();show("home")};
@@ -83,6 +82,6 @@ $("saveSettings").onclick=()=>{const g=Number($("goalInput").value),b=Number($("
 $("journal").onclick=()=>toast("Journal tracker coming soon ✨");$("food").onclick=()=>toast("Food tracker coming soon 🍏");$("habit").onclick=()=>toast("Habit tracker coming soon 💜");
 
 render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=7", { updateViaCache: "none" }).catch(()=>{}));
 </script>
 </body></html>
