@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06b6d4">
+<meta name="theme-color" content="#eee5ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="My Tracker Hub">
@@ -21,39 +21,28 @@ main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 1
 .panel{background:#fff;border:1px solid #e7def8;border-radius:24px;padding:19px;box-shadow:0 10px 28px #5a468c0c}.hidden{display:none!important}.back{border:0;background:#eee6ff;color:#493b8d;padding:10px 14px;border-radius:13px;font-weight:750;margin-bottom:15px}.water-head{display:flex;justify-content:space-between;align-items:center}.water-head h2{font-size:22px;margin:0}.drop{font-size:31px}.progress-wrap{margin:20px 0 15px}.progress-meta{display:flex;justify-content:space-between;align-items:end}.amount{font-size:35px;font-weight:850;letter-spacing:-1.5px}.goal{font-size:12px;color:var(--muted)}.bar{height:13px;background:#eee9fb;border-radius:20px;overflow:hidden;margin-top:12px}.fill{height:100%;width:0;background:linear-gradient(90deg,#7fc6ff,#9877e7);border-radius:20px;transition:width .35s}.percent{font-size:12px;font-weight:750;color:#7055b9;margin-top:8px}.add-water{width:100%;border:0;border-radius:18px;padding:17px;background:linear-gradient(110deg,#9d8be8,#78b9ee);color:white;font-size:16px;font-weight:800;box-shadow:0 9px 20px #806ac43b}.add-water:active{transform:scale(.985)}.water-actions{display:flex;gap:9px;margin-top:10px}.soft{flex:1;border:0;border-radius:13px;padding:12px;background:#f1edfc;color:#51447f;font-weight:700}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#f6f2ff;border-radius:16px;padding:13px}.stat b{font-size:17px;display:block}.stat span{font-size:11px;color:var(--muted)}.settings{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.settings h3{font-size:14px;margin:0 0 10px}.field{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;font-size:13px;color:#51447f}.field input{width:112px;border:1px solid #ded4f4;border-radius:10px;padding:9px;background:#fff;font:inherit;color:var(--ink)}.field input[type=time]{width:120px}.save{border:0;border-radius:12px;padding:11px 15px;background:#e5ddff;color:#51408e;font-weight:800;margin-top:5px}.note{font-size:11px;color:#82799d;line-height:1.45;margin-top:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#332b69;color:white;border-radius:20px;padding:12px 18px;font-size:13px;box-shadow:0 8px 25px #332b6940;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.cards{gap:10px}.tile{min-height:176px;padding:11px 8px}.tile-top{min-height:94px}.arrow{width:36px;height:36px}}
 
-.image-dashboard{position:relative;width:100%;max-width:560px;margin:0 auto;line-height:0;overflow:hidden;border-radius:18px}
-.image-dashboard img{display:block;width:100%;height:auto}
-.heading-replacement{position:absolute;left:16.5%;top:2.35%;width:70%;height:6.6%;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,250,255,.97);color:#342b79;font-family:"Trebuchet MS",Arial,sans-serif;font-size:clamp(8px,2.7vw,14px);font-weight:800;letter-spacing:.035em;white-space:nowrap;line-height:1}
-.heading-replacement .butterfly{font-size:clamp(13px,4vw,22px);line-height:1}
-.heading-rule{height:1px;flex:1;min-width:8px;background:#7663b8}
-.image-hotspot{position:absolute;border:0;background:transparent;border-radius:22px;cursor:pointer;padding:0}
-.image-hotspot:focus-visible{outline:3px solid #6652b5;outline-offset:-5px;background:#ffffff20}
-.water-hotspot{left:3%;top:41.5%;width:47%;height:21%}
-.journal-hotspot{left:51.5%;top:41.5%;width:46%;height:21%}
-.food-hotspot{left:3%;top:64%;width:47%;height:20%}
-.habit-hotspot{left:51.5%;top:64%;width:46%;height:20%}
-@media(max-width:360px){.heading-replacement{font-size:7.5px;gap:4px}.heading-replacement .butterfly{font-size:13px}}
+.illustrated-dashboard{position:relative;width:100%;max-width:560px;margin:0 auto;line-height:0;overflow:hidden;border-radius:18px}
+.illustrated-dashboard img{display:block;width:100%;height:auto}
+.image-hotspot{position:absolute;display:block;border:0;background:transparent;padding:0;margin:0;border-radius:26px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.image-hotspot:focus-visible{outline:3px solid #6550b4;outline-offset:-5px;background:#ffffff18}
+.water-hotspot{left:2.5%;top:38.2%;width:48.5%;height:20.8%}
+.journal-hotspot{left:52%;top:38.2%;width:46.5%;height:20.8%}
+.food-hotspot{left:2.5%;top:60.8%;width:48.5%;height:19.2%}
+.habit-hotspot{left:52%;top:60.8%;width:46.5%;height:19.2%}
 
 </style>
 </head>
 <body>
 <main>
 <header class="top"><div class="eyebrow">MY LITTLE CORNER OF PROGRESS <span class="butterfly">🦋</span></div><div class="brand">My Tracker Hub ♡</div></header>
-
-<section id="home">
-  <div class="image-dashboard">
-    <img src="dashboard.webp" alt="My Tracker Hub pastel lavender dashboard" />
-    <div class="heading-replacement" aria-label="My little corner of progress">
-      <span class="heading-rule"></span>
-      <span>MY LITTLE CORNER OF PROGRESS</span>
-      <span class="butterfly">🦋</span>
-      <span class="heading-rule"></span>
-    </div>
-    <button class="image-hotspot water-hotspot" id="openWater" aria-label="Open Water tracker"></button>
-    <button class="image-hotspot journal-hotspot" id="journal" aria-label="Open Journal tracker"></button>
-    <button class="image-hotspot food-hotspot" id="food" aria-label="Open Food tracker"></button>
-    <button class="image-hotspot habit-hotspot" id="habit" aria-label="Open Habit tracker"></button>
-  </div>
+<section id="home" aria-label="My Tracker Hub dashboard">
+<div class="illustrated-dashboard">
+  <img src="dashboard.webp" alt="My Tracker Hub with Water, Journal, Food and Habit trackers" />
+  <button class="image-hotspot water-hotspot" id="openWater" aria-label="Open Water tracker"></button>
+  <button class="image-hotspot journal-hotspot" id="journal" aria-label="Open Journal tracker"></button>
+  <button class="image-hotspot food-hotspot" id="food" aria-label="Open Food tracker"></button>
+  <button class="image-hotspot habit-hotspot" id="habit" aria-label="Open Habit tracker"></button>
+</div>
 </section>
 <section id="water" class="hidden">
 <button class="back" id="backHome">← All trackers</button>
